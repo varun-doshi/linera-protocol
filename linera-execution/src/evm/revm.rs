@@ -648,7 +648,10 @@ fn base_runtime_call<Runtime: BaseRuntime>(
             let chain_ownership = runtime.chain_ownership()?;
             Ok(bcs::to_bytes(&chain_ownership)?)
         }
-        BaseRuntimePrecompile::ReadDataBlob(hash) => runtime.read_data_blob(hash),
+        BaseRuntimePrecompile::ReadDataBlob(hash) => {
+            let data_blob = runtime.read_data_blob(hash)?;
+            Ok(bcs::to_bytes(&data_blob)?)
+        }
         BaseRuntimePrecompile::AssertDataBlobExists(hash) => {
             runtime.assert_data_blob_exists(hash)?;
             Ok(Vec::new())

@@ -932,11 +932,11 @@ where
         Ok(())
     }
 
-    fn read_data_blob(&mut self, hash: DataBlobHash) -> Result<Vec<u8>, ExecutionError> {
+    fn read_data_blob(&mut self, hash: DataBlobHash) -> Result<Arc<[u8]>, ExecutionError> {
         let mut this = self.inner();
         let blob_id = hash.into();
         if let Some(content) = this.transaction_tracker.get_blob_content(&blob_id) {
-            return Ok(content.bytes().to_vec());
+            return Ok(content.bytes().into());
         };
         let (content, is_new) = this
             .execution_state_sender
@@ -946,7 +946,7 @@ where
             this.transaction_tracker
                 .replay_oracle_response(OracleResponse::Blob(blob_id))?;
         }
-        Ok(content.into_vec_or_clone())
+        Ok(content.into_vec_or_clone().into())
     }
 
     fn assert_data_blob_exists(&mut self, hash: DataBlobHash) -> Result<(), ExecutionError> {

@@ -1,7 +1,7 @@
 // Copyright (c) Zefchain Labs, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-use std::{any::Any, collections::HashMap, marker::PhantomData};
+use std::{any::Any, collections::HashMap, marker::PhantomData, sync::Arc};
 
 use linera_base::{
     data_types::{
@@ -211,7 +211,7 @@ where
     }
 
     /// Reads a data blob from storage.
-    fn read_data_blob(caller: &mut Caller, hash: DataBlobHash) -> Result<Vec<u8>, RuntimeError> {
+    fn read_data_blob(caller: &mut Caller, hash: DataBlobHash) -> Result<Arc<[u8]>, RuntimeError> {
         caller
             .user_data_mut()
             .runtime
